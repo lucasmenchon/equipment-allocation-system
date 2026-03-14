@@ -1,4 +1,4 @@
-import type { Equipment, Collaborator, AllocationHistory } from '~/types'
+import type { Equipment, Collaborator, AllocationHistory } from '~~/shared/types'
 
 const STORAGE_KEYS = {
   equipments: 'eas-equipments',
@@ -218,6 +218,12 @@ export const useStore = () => {
     persist()
   }
 
+  function clearHistory() {
+    history.value = []
+    nextHistoryId.value = 1
+    persist()
+  }
+
   return {
     equipments,
     collaborators,
@@ -238,5 +244,6 @@ export const useStore = () => {
     exportData,
     importData,
     clearAllData,
+    clearHistory,
   }
 }
